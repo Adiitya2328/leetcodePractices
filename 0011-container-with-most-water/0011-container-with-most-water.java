@@ -1,18 +1,19 @@
 class Solution {
     public int maxArea(int[] height) {
-       int n = height.length; 
-       int l = 0;
-       int r = n-1;
-       int area = 0;
-       while(l<r){
-            area = Math.max(area , (r-l)*Math.min(height[l] , height[r]));
-            if(height[l] < height[r]){
-                l++;
-            }else{
+        int l =0;//two pointers approach to solve the question 
+        int r = height.length-1;
+        int max_area = Integer.MIN_VALUE;
+        while(l<r){
+            //calculate area at each l and r 
+            int area = (r-l)*Math.min(height[l],height[r]);
+            max_area = Math.max(max_area,area);//store the max area 
+            if(height[l]>height[r]){
                 r--;
+            }//move l and r accordingly 
+            else{
+                l++;
             }
-       }
-
-       return area;
+        }
+        return max_area;
     }
 }

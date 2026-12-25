@@ -14,29 +14,28 @@
  * }
  */
 class Solution {
+    ArrayList<TreeNode> res = new ArrayList<>();
     public TreeNode balanceBST(TreeNode root) {
-        ArrayList<Integer> res = new ArrayList<>();
-        dfsIn(root,res);
-        return buildTree(res,0,res.size()-1);
+        dfsIn(root);
+        return buildTree(0,res.size()-1);
 
         
-
     }
-
-    public void dfsIn(TreeNode node , ArrayList<Integer> arr){
+//as per hint create a sorted inorder array using the tree and then create a Bst from it 
+    public void dfsIn(TreeNode node ){
         if(node == null) return ;
-        dfsIn(node.left,arr);
-        arr.add(node.val);
-        dfsIn(node.right,arr);
+        dfsIn(node.left);
+        res.add(node);
+        dfsIn(node.right);
         
     }
-    public TreeNode buildTree(ArrayList<Integer> arr, int left,int right){
+    public TreeNode buildTree( int left,int right){
         if(left>right) return null;
         int mid = (left+right)/2;
 
-        TreeNode root = new TreeNode(arr.get(mid));
-        root.left = buildTree(arr , left, mid-1);
-        root.right = buildTree(arr, mid+1,right);
+        TreeNode root = res.get(mid);
+        root.left = buildTree( left, mid-1);
+        root.right = buildTree( mid+1,right);
 
         return root;
     }

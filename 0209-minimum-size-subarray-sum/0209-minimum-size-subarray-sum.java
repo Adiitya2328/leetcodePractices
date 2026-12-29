@@ -18,5 +18,5 @@ class Solution {
             return 0;
         }
         return minLen;
-    }
+    }//for shortest window calulate inside the while loop and then shrink the window for longest window first shrink calculate outside the while loop 
 }

@@ -20,7 +20,7 @@ class Solution {
         int level=0;
         int res =1;
         int max = Integer.MIN_VALUE;
-        if(root==null) return 0;
+        
         q.offer(root);
         while(!q.isEmpty()){
             int size = q.size();

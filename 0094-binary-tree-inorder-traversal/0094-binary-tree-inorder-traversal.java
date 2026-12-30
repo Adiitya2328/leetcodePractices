@@ -14,17 +14,22 @@
  * }
  */
 class Solution {//Inorder traversal -> LeftRootRight
-    public void func(TreeNode root, List<Integer> ans){
-        if(root == null){
-            return;
-        }
-        func(root.left, ans);
-        ans.add(root.val);
-        func(root.right, ans);
+
+public void dfs(TreeNode root,ArrayList<Integer> res){
+    if(root==null){
+        return ;
     }
+    dfs(root.left,res);
+    res.add(root.val);
+    dfs(root.right,res);
+}
+
+    
     public List<Integer> inorderTraversal(TreeNode root) {
-        List<Integer> ans = new ArrayList<>();
-        func(root ,ans);
-        return ans;
+        ArrayList<Integer> sol=new ArrayList<>();
+        dfs(root,sol);
+        return sol;
+
+        
     }
 }
